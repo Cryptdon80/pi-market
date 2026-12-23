@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-mechanism="landbook">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiMarket. Local services with a trust receipt for every job.</title>
+<meta name="description" content="A local services marketplace prototype for the Pi Next Hackathon. Trust scores explained point by point, bookings end in a verifiable trust receipt. Simulator only, no Pi payment.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="sleek-3d.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235b2ea6'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f5b301' font-family='Georgia'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="nav-variety.css">
+<link rel="stylesheet" href="web3.css">
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="crypto-dash.css"><link rel="stylesheet" href="audit-fix.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.6L14 22l-2-1.6L10 22l-2-1.6L6 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6l6 6-6 6"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4.5 4.5 0 0 1 5.9-4.3l-3 3 1.6 2.4 3.4-.6a4.5 4.5 0 0 1-6 4.4L7 20.6a2.1 2.1 0 0 1-3-3l9.2-9.2a4.5 4.5 0 0 1 1.3-1.9z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.4L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.6z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L20 19M8.5 16L20 5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="PiMarket home">
+    <span class="logo" aria-hidden="true">&#960;</span>
+    <span>Pi<b>Market</b></span>
+  </a>
+  <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="menu" class="menu" aria-label="Main">
+    <a href="#market">Marketplace <span aria-hidden="true">&#8594;</span></a>
+    <a href="#booking">Booking and receipt <span aria-hidden="true">&#8594;</span></a>
+    <a href="#trust">How trust works <span aria-hidden="true">&#8594;</span></a>
+    <a href="#proof">Proof and limits <span aria-hidden="true">&#8594;</span></a>
+    <a href="#roadmap">Pi roadmap <span aria-hidden="true">&#8594;</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy hero-in">
+      <p class="proof-pill"><span class="pulse-dot"></span> Simulator live in your browser. No Pi account or payment used yet.</p>
+      <h1>Book local help. Both sides leave with a <mark>trust receipt</mark>.</h1>
+      <p class="lede">Finding a good plumber, tutor or braider nearby still runs on vibes and screenshots. PiMarket scores every provider in the open, point by point, then ends each job with a receipt both sides confirmed. Reviews unlock only after that receipt, so praise has to be earned by finished work.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#market">Browse services <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#trust">See the trust maths</a>
+      </div>
+      <div class="stat-row" id="heroStats"></div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <div class="ring3d" style="width:330px;height:330px;color:#5b2ea6;top:10%;left:14%"></div>
+      <div class="ring3d r2" style="width:450px;height:450px;color:#f5b301;top:0;left:2%"></div>
+      <div class="ring3d r3" style="width:230px;height:230px;color:#ff7a59;top:24%;left:26%"></div>
+      <div class="receipt-card" data-tilt>
+        <div class="rc-head depth-1"><span><svg><use href="#i-receipt"/></svg> Trust receipt</span><span class="rc-ok"><svg><use href="#i-check"/></svg> Confirmed</span></div>
+        <div class="rc-row depth-1"><span>Service</span><b>Generator repair, Yaba</b></div>
+        <div class="rc-row depth-1"><span>Provider</span><b>Bola Fixes</b></div>
+        <div class="rc-row depth-1"><span>Price</span><b>18 Pi simulated</b></div>
+        <div class="rc-row depth-1"><span>Review</span><b class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</b></div>
+        <div class="rc-foot depth-2"><svg><use href="#i-shield"/></svg> receipt hash <code>pm_4ac1...90fe</code></div>
+      </div>
+      <div class="chip floaty" style="top:5%;right:3%"><svg><use href="#i-star"/></svg> Trust 94, explained</div>
+      <div class="chip floaty d1" style="bottom:15%;left:0"><svg><use href="#i-pin"/></svg> 6 Lagos areas in sample</div>
+      <div class="chip floaty d2" style="bottom:2%;right:9%"><svg><use href="#i-clock"/></svg> Replies in 12 minutes</div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track"><span>Trust explained point by point</span><span>Receipt before review</span><span>Price agreed before arrival</span><span>Dispute path built in</span><span>Local first</span></div>
+    <div class="marquee-track"><span>Trust explained point by point</span><span>Receipt before review</span><span>Price agreed before arrival</span><span>Dispute path built in</span><span>Local first</span></div>
+  </div>
+
+  <section id="market" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Marketplace</p>
+      <h2>Real sample listings, scored in the open.</h2>
+      <p>Search, filter and sort. Tap a card to see exactly where its trust points come from, then book it in the simulator below. Prices are simulated Pi amounts for the demo.</p>
+    </div>
+    <div class="filters panel reveal">
+      <label>Search<input id="q" type="search" placeholder="Try generator, maths, braids"></label>
+      <label>Category<select id="categorySel"></select></label>
+      <label>Area<select id="areaSel"></select></label>
+      <label>Sort<select id="sortSel">
+        <option value="trust">Trust score</option>
+        <option value="price-low">Price, low first</option>
+        <option value="price-high">Price, high first</option>
+        <option value="jobs">Most jobs</option>
+      </select></label>
+      <label>Min trust <span id="minTrustVal">0</span><input id="minTrust" type="range" min="0" max="95" step="5" value="0"></label>
+    </div>
+    <p id="resultCount" class="result-count" role="status"></p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="booking" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Booking simulator</p>
+      <h2>Walk a job from request to trust receipt.</h2>
+      <p>Pick a service above, choose a slot, then step through accept, start, done and confirm. Open a dispute instead if you want to see that path. No Pi moves at any step.</p>
+    </div>
+    <div class="booking-grid">
+      <div class="panel reveal">
+        <div class="panel-head"><svg><use href="#i-pin"/></svg><h3 id="bookingTitle">Selected service</h3></div>
+        <p id="bookingBlurb" class="muted"></p>
+        <div id="trustBreakdown"></div>
+        <label>Your name<input id="customerName" value="DoN Demo"></label>
+        <label>Time slot<select id="slotSel"></select></label>
+        <label>Note for provider<input id="bookingNote" placeholder="Gate code, fault detail, anything useful"></label>
+        <div id="breakdown" class="breakdown"></div>
+        <button type="button" id="bookBtn" class="btn primary">Request booking</button>
+        <p id="bookingState" class="state-line" role="status"></p>
+      </div>
+      <div class="panel reveal">
+        <div class="panel-head"><svg><use href="#i-receipt"/></svg><h3>Job timeline and receipt</h3></div>
+        <ol id="timeline" class="timeline"><li class="muted">No booking yet. Request one and the timeline appears here.</li></ol>
+        <div class="btn-row" id="actionRow"></div>
+        <div id="receiptBox"></div>
+        <div id="reviewBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">How trust works</p>
+      <h2>No black box score.</h2>
+      <p>Every provider score is five public parts. A new provider can see exactly what to improve, and a customer can see why the top result is on top.</p>
+    </div>
+    <div class="trust-grid">
+      <article class="trust-card reveal" data-tilt><strong>30</strong><h3>Rating</h3><p>Average stars scaled to 30 points, with review count shown beside it.</p></article>
+      <article class="trust-card reveal" data-tilt><strong>25</strong><h3>Completed jobs</h3><p>Finished, confirmed jobs, capped at 150 so veterans cannot bury newcomers forever.</p></article>
+      <article class="trust-card reveal" data-tilt><strong>20</strong><h3>Repeat customers</h3><p>People who booked again. The hardest signal to fake with friends.</p></article>
+      <article class="trust-card reveal" data-tilt><strong>15</strong><h3>Response speed</h3><p>Typical reply time. Fast, clear replies earn the full points.</p></article>
+      <article class="trust-card reveal" data-tilt><strong>10</strong><h3>Checks passed</h3><p>ID, area and skill checks. Sample flags in this prototype, real checks need Pi account verification.</p></article>
+    </div>
+  </section>
+
+  <section id="proof" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Proof and limits</p>
+      <h2>Honest about what this is.</h2>
+    </div>
+    <div class="proof-grid">
+      <article class="proof-card good reveal" data-tilt>
+        <h3><svg><use href="#i-check"/></svg> Working in this prototype</h3>
+        <ul>
+          <li>Search, category, area, trust and price sorting over 9 seeded listings.</li>
+          <li>Transparent trust score with a point by point breakdown per provider.</li>
+          <li>Full booking state machine, including a dispute path with refund and release outcomes.</li>
+          <li>Trust receipt with integrity hash, chained to the previous receipt hash.</li>
+          <li>Reviews locked until a confirmed receipt exists, then rating and jobs update.</li>
+          <li>Pure core logic covered by automated tests. See README for the count.</li>
+        </ul>
+      </article>
+      <article class="proof-card limit reveal" data-tilt>
+        <h3><svg><use href="#i-shield"/></svg> Not claimed, not built yet</h3>
+        <ul>
+          <li>No Pi account, no Pi Browser session and no Pi payment. A real entry needs a Pi account and Pi Browser to register in the Developer Web Console.</li>
+          <li>No escrow. The hold in the booking flow is simulated wording only.</li>
+          <li>Providers, prices and checks are invented sample data for Lagos areas.</li>
+          <li>Pi Next deadline is 5 Jan 2027, 11:59 PM PST, with a demo video of 3 minutes or less. Registration and submission have not been done.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="roadmap" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Roadmap to a real entry</p>
+      <h2>From simulator to Pi app.</h2>
+    </div>
+    <ol class="roadmap">
+      <li class="reveal"><b>Create the Pi account and open Pi Browser.</b><span>Registration lives in the Developer Web Console under the Hackathon tab. Every team member registers individually to be prize eligible. This step needs the account holder.</span></li>
+      <li class="reveal"><b>Wire Pi authentication and payments.</b><span>Replace the simulated hold with the Pi payment flow, keep the receipt as the record both sides keep.</span></li>
+      <li class="reveal"><b>Seed real providers.</b><span>Start with one area and ten providers who agree to be listed, so early trust scores come from real jobs.</span></li>
+      <li class="reveal"><b>Submit before the deadline.</b><span>Project details in the console plus a public demo video under 3 minutes, by 5 Jan 2027, 11:59 PM PST. Community engagement awards are the bigger pool, so launch with providers ready to share.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>PiMarket prototype for the Pi Next Hackathon, 200,000 USDT prize pool. Built as a local simulator. No signup, no spending, no submission has happened.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+<script src="motion.js" defer></script>
+<script src="sleek-3d.js" defer></script>
+<script src="nav-variety.js" data-mech="uniswap" data-cta="Connect" defer></script>
+<script>window.CRYPTO_DASH={"accent": "#5b2ea6", "dark": false, "placeholder": "Search services, receipts, trust", "title": "Market console", "sub": "Lagos services with trust receipts you can check.", "chips": ["All", "Service", "Receipt", "Trust"], "filters": ["Category", "Area", "Rating", "Time"], "rail": ["Home", "Market", "Receipts", "Docs", "Menu"], "chartTitle": "Receipts issued, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Trust breakdown", "rows": [["Service listed", "Price shown first", "Sample", "Service", "#5b2ea6"], ["Receipt kept", "Both sides hold proof", "Sample", "Receipt", "#22c55e"], ["Trust score", "From completed jobs", "Sample", "Trust", "#f5b301"]], "health": 71, "healthLabel": "Trust readiness", "assets": [["Cleaning", "Lagos", "sample", "Service", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Receipt", "Verified", "sample", "Receipt", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. Pi account and Pi Browser step still needed.", "series": [3, 4, 3, 5, 6, 5, 7, 6, 8, 9, 8, 10, 9, 11, 10, 12, 11, 13, 12, 11, 10, 11, 12, 13, 12, 13, 14, 13, 14, 15, 14, 16]};</script><script src="crypto-dash.js"></script><script src="audit-fix.js" defer></script></body>
+</html>
