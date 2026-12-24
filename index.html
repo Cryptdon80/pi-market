@@ -5,14 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PiMarket. Local services with a trust receipt for every job.</title>
 <meta name="description" content="A local services marketplace prototype for the Pi Next Hackathon. Trust scores explained point by point, bookings end in a verifiable trust receipt. Simulator only, no Pi payment.">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="sleek-3d.css">
-<link rel="stylesheet" href="motion.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235b2ea6'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f5b301' font-family='Georgia'%3E%CF%80%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="nav-variety.css">
-<link rel="stylesheet" href="web3.css">
-<link rel="stylesheet" href="mechanism.css">
-<link rel="stylesheet" href="crypto-dash.css"><link rel="stylesheet" href="audit-fix.css"></head>
+<link rel="stylesheet" href="styles.css?v=super3d1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235b2ea6'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f5b301' font-family='Georgia'%3E%CF%80%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="audit-fix.css?v=super3d1"><link rel="stylesheet" href="super1224.css?v=super3d1"><link rel="stylesheet" href="pi3d.css?v=super3d1">
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
@@ -76,6 +71,47 @@
       <div class="chip floaty d2" style="bottom:2%;right:9%"><svg><use href="#i-clock"/></svg> Replies in 12 minutes</div>
     </div>
   </section>
+
+<section class="s1224" id="tools-1224" style="--s-accent:#5b2ea6;--s-ink:#17142b;--s-card:#ffffff;--s-field:#ffffff;--s-line:rgba(23,20,43,.14);--s-soft:#f3ecff" aria-labelledby="tools-1224-title">
+  <div class="s1224-head"><div>
+    <p class="s1224-eyebrow">Two new tools</p>
+    <h2 id="tools-1224-title">Price the job. Prepare the dispute file.</h2>
+    <p class="s1224-sub">Simulator tools with sample figures. No Pi account, payment, or escrow is involved.</p>
+  </div><div class="s1224-scene" aria-hidden="true"><div class="s1224-cube"><span class="s1224-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor"/></svg></span><span class="s1224-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="s1224-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span><span class="s1224-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span></div></div></div>
+  <div class="s1224-grid">
+  <article class="s1224-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor"/></svg>Job budget estimator</h3>
+    <p>Estimate a fair sample budget from hours, rate, travel, and materials, with the fee split shown.</p>
+    <div class="s1224-fields">
+      <label>Hours<input id="pm-hours" type="number" min="0" step="0.5" value="2"></label>
+      <label>Rate per hour, sample Pi<input id="pm-rate" type="number" min="0" step="0.5" value="4"></label>
+      <label>Travel, sample Pi<input id="pm-travel" type="number" min="0" step="0.5" value="1"></label>
+      <label>Materials, sample Pi<input id="pm-materials" type="number" min="0" step="0.5" value="2"></label>
+    </div>
+    <div class="s1224-out" id="pm-budget-out" aria-live="polite"></div>
+    <button class="s1224-btn" type="button" data-copy="pm-budget-out">Copy estimate</button>
+  </article>
+  <article class="s1224-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>Dispute evidence checklist</h3>
+    <p>Pick the job stage and the issue. You get the exact evidence to gather before opening a dispute.</p>
+    <div class="s1224-fields">
+      <label>Job stage<select id="pm-stage">
+        <option value="requested">Requested, not accepted</option>
+        <option value="in-progress">Work in progress</option>
+        <option value="done">Marked done, not confirmed</option>
+        <option value="confirmed">Confirmed, receipt issued</option>
+      </select></label>
+      <label>Issue<select id="pm-issue">
+        <option value="no-show">Provider did not show</option>
+        <option value="quality">Work quality</option>
+        <option value="price">Price changed on arrival</option>
+        <option value="damage">Damage during the job</option>
+      </select></label>
+    </div>
+    <div class="s1224-out" id="pm-dispute-out" aria-live="polite"></div>
+    <button class="s1224-btn" type="button" data-copy="pm-dispute-out">Copy checklist</button>
+    <p class="s1224-note">Preparation only. In this simulator a dispute is resolved inside the booking flow, and reviews unlock only after a trust receipt.</p>
+  </article></div>
+</section>
+
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track"><span>Trust explained point by point</span><span>Receipt before review</span><span>Price agreed before arrival</span><span>Dispute path built in</span><span>Local first</span></div>
@@ -194,9 +230,7 @@
   <p>PiMarket prototype for the Pi Next Hackathon, 200,000 USDT prize pool. Built as a local simulator. No signup, no spending, no submission has happened.</p>
 </footer>
 
-<script type="module" src="app.js"></script>
-<script src="motion.js" defer></script>
-<script src="sleek-3d.js" defer></script>
-<script src="nav-variety.js" data-mech="uniswap" data-cta="Connect" defer></script>
-<script>window.CRYPTO_DASH={"accent": "#5b2ea6", "dark": false, "placeholder": "Search services, receipts, trust", "title": "Market console", "sub": "Lagos services with trust receipts you can check.", "chips": ["All", "Service", "Receipt", "Trust"], "filters": ["Category", "Area", "Rating", "Time"], "rail": ["Home", "Market", "Receipts", "Docs", "Menu"], "chartTitle": "Receipts issued, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Trust breakdown", "rows": [["Service listed", "Price shown first", "Sample", "Service", "#5b2ea6"], ["Receipt kept", "Both sides hold proof", "Sample", "Receipt", "#22c55e"], ["Trust score", "From completed jobs", "Sample", "Trust", "#f5b301"]], "health": 71, "healthLabel": "Trust readiness", "assets": [["Cleaning", "Lagos", "sample", "Service", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Receipt", "Verified", "sample", "Receipt", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. Pi account and Pi Browser step still needed.", "series": [3, 4, 3, 5, 6, 5, 7, 6, 8, 9, 8, 10, 9, 11, 10, 12, 11, 13, 12, 11, 10, 11, 12, 13, 12, 13, 14, 13, 14, 15, 14, 16]};</script><script src="crypto-dash.js"></script><script src="audit-fix.js" defer></script></body>
+<script type="module" src="app.js?v=super3d1"></script>
+<script>window.CRYPTO_DASH={"accent": "#5b2ea6", "dark": false, "placeholder": "Search services, receipts, trust", "title": "Market console", "sub": "Lagos services with trust receipts you can check.", "chips": ["All", "Service", "Receipt", "Trust"], "filters": ["Category", "Area", "Rating", "Time"], "rail": ["Home", "Market", "Receipts", "Docs", "Menu"], "chartTitle": "Receipts issued, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Trust breakdown", "rows": [["Service listed", "Price shown first", "Sample", "Service", "#5b2ea6"], ["Receipt kept", "Both sides hold proof", "Sample", "Receipt", "#22c55e"], ["Trust score", "From completed jobs", "Sample", "Trust", "#f5b301"]], "health": 71, "healthLabel": "Trust readiness", "assets": [["Cleaning", "Lagos", "sample", "Service", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Receipt", "Verified", "sample", "Receipt", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. Pi account and Pi Browser step still needed.", "series": [3, 4, 3, 5, 6, 5, 7, 6, 8, 9, 8, 10, 9, 11, 10, 12, 11, 13, 12, 11, 10, 11, 12, 13, 12, 13, 14, 13, 14, 15, 14, 16]};</script><script src="audit-fix.js?v=super3d1" defer></script><script src="super1224.js?v=super3d1"></script><script src="pi3d.js?v=super3d1" defer></script>
+</body>
 </html>

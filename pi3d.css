@@ -1,0 +1,80 @@
+/* PiMarket super 3D, 2026-12-24. Quality only, no new features.
+   The receipt stage was below the first phone screen and its ring and
+   float styles were missing, so the hero read flat. This restores a
+   restrained, professional 3D stage in the first screen. Identity kept:
+   warm cream, purple, gold. */
+html{overflow-x:visible!important}
+body{overflow-x:clip}
+
+/* Stage depth */
+.hero-stage{perspective:1200px;overflow:visible}
+.hero-stage::after{content:"";position:absolute;left:12%;right:12%;bottom:4%;height:34px;
+  background:radial-gradient(ellipse at center,rgba(91,46,166,.34),transparent 68%);
+  filter:blur(10px);z-index:0;animation:piShadow 7s ease-in-out infinite alternate}
+.ring3d{position:absolute;border:1.5px solid currentColor;border-radius:50%;opacity:.42;
+  transform-style:preserve-3d;pointer-events:none;z-index:0;
+  animation:piRing 22s linear infinite}
+.ring3d.r2{opacity:.34;animation-duration:30s;animation-direction:reverse}
+.ring3d.r3{opacity:.5;animation-duration:17s}
+@keyframes piRing{from{transform:rotateX(66deg) rotateZ(0)}to{transform:rotateX(66deg) rotateZ(360deg)}}
+@keyframes piShadow{from{transform:scaleX(.92);opacity:.75}to{transform:scaleX(1.05);opacity:1}}
+
+/* Floating trust receipt, the signature object */
+.hero-stage>.receipt-card{z-index:1;transform-style:preserve-3d;will-change:transform;
+  animation:piFloat 7s ease-in-out infinite alternate}
+@keyframes piFloat{
+  from{transform:rotateY(-8deg) rotateX(4deg) translateY(4px)}
+  to{transform:rotateY(5deg) rotateX(-2deg) translateY(-10px)}}
+.receipt-card .depth-1{transform:translateZ(30px)}
+.receipt-card .depth-2{transform:translateZ(48px)}
+.receipt-card .rc-ok{transform:translateZ(40px)}
+
+/* Moving trust chips at different depths */
+.chip.floaty{z-index:2;transform-style:preserve-3d;animation:piChip 5.5s ease-in-out infinite alternate}
+.chip.floaty.d1{animation-duration:6.5s;animation-delay:.7s}
+.chip.floaty.d2{animation-duration:5s;animation-delay:1.3s}
+@keyframes piChip{from{transform:translateY(3px) rotateY(-5deg)}to{transform:translateY(-8px) rotateY(5deg)}}
+
+/* Stat and service cards lift with depth, calm not candy */
+.stat{transition:transform .35s ease,box-shadow .35s ease}
+.stat:hover{box-shadow:0 24px 44px rgba(36,21,54,.16)}
+.card[data-tilt]{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+.card[data-tilt]:hover{box-shadow:0 26px 50px rgba(36,21,54,.16)}
+
+/* Phone: 3D stage inside the first screen, CTA still above it */
+@media(max-width:900px){
+  .hero{gap:.85rem;padding-top:1.35rem;padding-bottom:2rem}
+  .hero-copy{display:contents}
+  .proof-pill{order:1;margin:0;font-size:.8rem;padding:.38rem .8rem;justify-self:start}
+  .hero h1{order:2;margin:0;font-size:2.18rem;line-height:1.14}
+  .lede{order:3;margin:0;font-size:.99rem;line-height:1.48}
+  .cta-row{order:4;flex-wrap:nowrap}
+  .cta-row .btn{padding:.78rem .95rem;font-size:.93rem;white-space:nowrap}
+  .hero-stage{order:5;min-height:336px;margin-top:.35rem}
+  .hero-stage>.receipt-card{top:7%;left:5%;right:5%;padding:1.1rem 1.15rem}
+  .stat-row{order:6;margin-top:.2rem}
+  .ring3d{max-width:92vw}
+}
+@media(max-width:380px){
+  .cta-row .btn{font-size:.86rem;padding:.72rem .7rem}
+  .hero h1{font-size:2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .ring3d,.chip.floaty,.hero-stage::after{animation:none}
+  .hero-stage>.receipt-card{animation:none;transform:rotateY(-5deg) rotateX(2deg)}
+  .stat,.card[data-tilt]{transition:none}
+}
+
+/* Contain rings and marquee so the phone viewport never widens */
+main{overflow-x:clip}
+.hero{overflow:clip}
+@media(max-width:900px){
+  .hero-stage{min-height:312px}
+  .receipt-card .rc-row{padding:.46rem 0}
+  .receipt-card .rc-head{margin-bottom:.6rem}
+  .receipt-card .rc-foot{margin-top:.65rem}
+  #menu.open{display:flex;flex-direction:column}
+  #menu.open a{flex:1;align-items:center}
+}
+.chip.floaty.d1{bottom:1%!important;left:-1%!important}
+.chip.floaty.d2{bottom:-3%!important;right:4%!important}
