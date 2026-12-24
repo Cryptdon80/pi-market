@@ -78,3 +78,22 @@ main{overflow-x:clip}
 }
 .chip.floaty.d1{bottom:1%!important;left:-1%!important}
 .chip.floaty.d2{bottom:-3%!important;right:4%!important}
+
+/* Trust marquee, 2026-12-24 fix. The flex, nowrap, overflow and animation
+   rules were lost, so both tracks wrapped as scattered plain text with
+   orphaned gold dots. One clean horizontal row, phrases never wrap,
+   each dot stays attached to its phrase, smooth seamless loop. */
+.marquee{display:flex;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;
+  padding:.8rem 0;font-size:.8rem;line-height:1;max-width:100%}
+.marquee-track{display:flex;flex-wrap:nowrap;align-items:center;flex:0 0 auto;
+  width:max-content;min-width:max-content;white-space:nowrap;
+  animation:piMarquee 30s linear infinite;will-change:transform}
+.marquee-track span{display:inline-flex;align-items:center;flex:0 0 auto;
+  white-space:nowrap;padding-right:1.75rem}
+.marquee-track span::after{content:"";flex:0 0 auto;width:7px;height:7px;
+  border-radius:50%;background:var(--gold);margin-left:1.75rem}
+@keyframes piMarquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none;transform:none}
+  .marquee-track:nth-child(2){display:none}
+}
