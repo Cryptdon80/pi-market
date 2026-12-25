@@ -7,6 +7,25 @@
 
     document.body.appendChild(menu); /* escape header backdrop-filter containing block */
     var label = btn.querySelector('.pi-menu-label');
+
+    /* Light switch: light cream default, dark persisted, icon visible both ways */
+    var themeBtn = document.getElementById('themeBtn');
+    function syncTheme() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      if (themeBtn) {
+        themeBtn.setAttribute('aria-pressed', String(dark));
+        themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+    }
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('pimarket-theme', next); } catch (e) {}
+        syncTheme();
+      });
+    }
+    syncTheme();
     var links = Array.prototype.slice.call(menu.querySelectorAll('.pi-menu-links a'));
 
     function sync() {

@@ -18,3 +18,6 @@ Floating glass capsule top nav in PiMarket purple and cream fintech style, brand
 
 ## 2026-12-25 editorial nav
 - Sidebar nav banned by DoN. PiMarket nav redone as fullscreen editorial overlay per his reference: parenthetical corners, centred brand, huge serif links, white heavy active word, you are here markers. Fintech layout and 3D preserved.
+
+## 2026-12-25 left edge and light switch
+Menu and PiMarket brand shifted to the left edge, Browse stays at the right edge, sun and moon light switch added beside Browse with persisted dark mode. Fullscreen editorial overlay themes dark purple and gold. 3D receipt preserved.
