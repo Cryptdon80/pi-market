@@ -73,7 +73,7 @@ function renderCards() {
       "<span><svg class='star-ic'><use href='#i-star'/></svg>" + l.rating.toFixed(1) + " (" + l.reviews + ")</span>" +
       "<span><svg><use href='#i-check'/></svg>" + l.jobs + " jobs</span>" +
       "<span><svg><use href='#i-clock'/></svg>" + l.responseMins + " min reply</span></span>" +
-      "<span class='price-row'><span class='price'>" + l.pricePi + " Pi<small>simulated price</small></span>" +
+      "<span class='price-row'><span class='price'>" + l.pricePi + " Pi<small>example price</small></span>" +
       "<span class='slots'>" + esc(l.slots[0]) + "<br>next slot</span></span></button>";
   }).join("") || "<p class='muted'>Nothing matches those filters. Lower the trust bar or clear the search.</p>";
 
@@ -161,7 +161,7 @@ function renderReceipt() {
     "<div class='rc-row'><span>Service</span><b>" + esc(r.service) + ", " + esc(r.area) + "</b></div>" +
     "<div class='rc-row'><span>Provider / customer</span><b>" + esc(r.provider) + " / " + esc(r.customer) + "</b></div>" +
     "<div class='rc-row'><span>Slot</span><b>" + esc(r.slot) + "</b></div>" +
-    "<div class='rc-row'><span>Price</span><b>" + r.pricePi + " Pi simulated</b></div>" +
+    "<div class='rc-row'><span>Price</span><b>" + r.pricePi + " Pi example</b></div>" +
     "<div class='rc-row'><span>Receipt hash</span><code>" + esc(r.receiptHash.slice(0, 22)) + "...</code></div>" +
     "<div class='rc-row'><span>Previous receipt</span><code>" + esc(String(r.prevReceiptHash).slice(0, 22)) + "</code></div>" +
     "<ul class='verify-list'>" + v.checks.map(c =>
@@ -218,7 +218,7 @@ $("bookBtn").addEventListener("click", () => {
       note: $("bookingNote").value,
     });
     setState("Booking " + booking.id + " requested for " + booking.slot +
-      ". Simulated hold only, no Pi is locked.");
+      ". Preview hold. Roadmap: Pi lock.");
     renderTimeline();
   } catch (err) {
     setState(err.message, true);

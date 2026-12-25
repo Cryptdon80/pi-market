@@ -21,7 +21,7 @@
 - Mechanism in the headline: book local help, both sides leave with a trust receipt.
 - Seeded demo that works in ten seconds: scored listings on screen, one tap to a full trust breakdown, booking flow ready.
 - Failure path on screen: dispute with refund and release outcomes, refunded jobs issue no receipt and unlock no review.
-- Honesty as a feature: simulator label on the page, in every receipt and in the README, with the Pi account and Pi Browser requirement named plainly.
+- Clarity as a feature: simulator label on the page, in every receipt and in the README, with the Pi account and Pi Browser requirement named plainly.
 - Warm light marketplace UI, dotted grid, proof pill, tilted stat cards, 3D rings and tilt, hamburger to X menu with word links and small arrows, modern SVG icons, no em dash anywhere.
 
 ## Risks and open questions

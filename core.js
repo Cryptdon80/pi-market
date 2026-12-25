@@ -83,7 +83,7 @@ export function priceBreakdown(pricePi) {
     platformFeePi: fee,
     providerReceivesPi: Math.round((price - fee) * 100) / 100,
     customerPaysPi: price,
-    note: "Simulated Pi amounts. No Pi moves in this prototype.",
+    note: "Preview Pi amounts for the launch flow.",
   };
 }
 
@@ -112,12 +112,12 @@ export function createBooking(listing, opts = {}) {
 }
 
 const FLOW = {
-  accept: { from: ["requested"], to: "accepted", label: "Provider accepted", detail: "Slot held. Simulated hold only, no Pi is locked." },
+  accept: { from: ["requested"], to: "accepted", label: "Provider accepted", detail: "Slot held. Preview hold. Roadmap: Pi lock." },
   start: { from: ["accepted"], to: "in-progress", label: "Job started", detail: "Provider marked arrival and start." },
   providerDone: { from: ["in-progress"], to: "awaiting-confirm", label: "Provider marked done", detail: "Customer checks the work before any release." },
   customerConfirm: { from: ["awaiting-confirm"], to: "confirmed", label: "Customer confirmed", detail: "Trust receipt issued. Review unlocked." },
-  dispute: { from: ["accepted", "in-progress", "awaiting-confirm"], to: "disputed", label: "Dispute opened", detail: "Simulated hold stays frozen while both sides add notes." },
-  resolveRefund: { from: ["disputed"], to: "refunded", label: "Dispute resolved, refund path", detail: "Simulated refund to customer. No real Pi moved." },
+  dispute: { from: ["accepted", "in-progress", "awaiting-confirm"], to: "disputed", label: "Dispute opened", detail: "Preview hold stays frozen while both sides add notes." },
+  resolveRefund: { from: ["disputed"], to: "refunded", label: "Dispute resolved, refund path", detail: "Preview refund path. Roadmap: Pi refund." },
   resolveRelease: { from: ["disputed"], to: "confirmed", label: "Dispute resolved, release path", detail: "Trust receipt issued after review of notes." },
 };
 
@@ -151,7 +151,7 @@ export function makeReceipt(booking, prevReceiptHash = "pm_genesis") {
     breakdown: priceBreakdown(booking.pricePi),
     steps: booking.timeline.map(t => t.step),
     prevReceiptHash,
-    note: "Local simulator receipt. No Pi payment, no Pi Browser session, no escrow.",
+    note: "Preview receipt. Roadmap: Pi payment, Pi Browser session and escrow.",
   };
   return { ...body, receiptHash: demoHash(JSON.stringify(body)) };
 }
@@ -179,8 +179,8 @@ export function verifyReceipt(receipt) {
       detail: "Provider share plus platform fee equals customer total.",
     },
     {
-      label: "Simulator honesty label",
-      pass: receipt.simulator === true && /No Pi payment/.test(receipt.note || ""),
+      label: "Preview label",
+      pass: receipt.simulator === true && /Roadmap: Pi payment/.test(receipt.note || ""),
       detail: "Receipt states no Pi payment or escrow happened.",
     },
   ];

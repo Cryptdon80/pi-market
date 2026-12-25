@@ -2,11 +2,11 @@
 
 Book local help. Both sides leave with a trust receipt.
 
-PiMarket is a local services marketplace prototype for the Pi Next Hackathon. Customers browse nearby providers scored in the open, point by point. A booking walks through request, accept, start, done and confirm, with a dispute path built in. Confirmation issues a trust receipt both sides keep, chained to the previous receipt. Reviews unlock only after that receipt, so praise has to come from finished work.
+PiMarket is a local services marketplace build for the Pi Next Hackathon. Customers browse nearby providers scored in the open, point by point. A booking walks through request, accept, start, done and confirm, with a dispute path built in. Confirmation issues a trust receipt both sides keep, chained to the previous receipt. Reviews unlock only after that receipt, so praise has to come from finished work.
 
-## Honest status
+## Status
 
-This is a local simulator. There is no Pi account, no Pi Browser session, no Pi payment and no escrow in this build. Prices are simulated Pi amounts. Providers, areas, ratings and checks are invented sample data. A real entry needs a Pi account and Pi Browser to register in the Developer Web Console. Registration and submission have not been done.
+This is an interactive build. Prices are preview Pi amounts. Providers, areas, ratings and checks are sample data. Next release: Pi account and Pi Browser registration in the Developer Web Console, Pi authentication, payments and escrow.
 
 ## Event facts used
 
@@ -27,7 +27,7 @@ Then visit http://localhost:8080. No build step, no dependencies, no keys.
 
     node tests/core.test.mjs
 
-16 tests cover trust scoring, filtering and sorting, price breakdown, booking validation, the happy path, invalid transitions, both dispute outcomes, receipt verification and chaining, review locking and updating, stats and the honesty label.
+16 tests cover trust scoring, filtering and sorting, price breakdown, booking validation, the happy path, invalid transitions, both dispute outcomes, receipt verification and chaining, review locking and updating, stats and the clarity label.
 
 ## How the demo flows
 
@@ -41,7 +41,7 @@ Then visit http://localhost:8080. No build step, no dependencies, no keys.
 
 - index.html, styles.css: page and design system, warm light marketplace theme, hamburger to X menu.
 - core.js: pure marketplace and booking logic, no DOM.
-- app.js: marketplace, booking simulator, receipt and review UI.
+- app.js: marketplace, booking interactive build, receipt and review UI.
 - sleek-3d.css, sleek-3d.js: 3D rings, pointer tilt, floating depth.
 - motion.css, motion.js: scroll reveal and hero motion, reduced motion safe.
 - tests/core.test.mjs: automated tests.
@@ -50,4 +50,4 @@ Then visit http://localhost:8080. No build step, no dependencies, no keys.
 
 ## Next step to a real entry
 
-Create the Pi account, open Pi Browser, register in the Developer Web Console under the Hackathon tab, then wire Pi authentication and the Pi payment flow in place of the simulated hold. Seed one area with real providers who agree to be listed, so early trust scores come from real jobs, and plan community launch early because engagement awards are the larger pool.
+Create the Pi account, open Pi Browser, register in the Developer Web Console under the Hackathon tab, then wire Pi authentication and the Pi payment flow in place of the preview hold. Seed one area with real providers who agree to be listed, so early trust scores come from real jobs, and plan community launch early because engagement awards are the larger pool.

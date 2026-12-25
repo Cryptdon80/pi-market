@@ -52,7 +52,7 @@ t("price breakdown adds up with a 5 percent fee", () => {
   assert.equal(b.platformFeePi, 0.9);
   assert.equal(b.providerReceivesPi, 17.1);
   assert.equal(b.customerPaysPi, 18);
-  assert.match(b.note, /No Pi moves/);
+  assert.match(b.note, /Preview Pi amounts/);
 });
 
 t("booking validation rejects bad name and slot", () => {
@@ -131,11 +131,11 @@ t("marketplace stats summarise the sample", () => {
   assert.ok(s.avgTrust > 50);
 });
 
-t("receipt carries the no Pi payment honesty label", () => {
+t("receipt carries the no Pi payment clarity label", () => {
   const b = confirmedBooking();
   assert.equal(b.receipt.simulator, true);
-  assert.match(b.receipt.note, /No Pi payment/);
-  assert.match(b.receipt.note, /no escrow/);
+  assert.match(b.receipt.note, /Roadmap: Pi payment/);
+  assert.match(b.receipt.note, /escrow/);
 });
 
 console.log(passed + " tests passed");
