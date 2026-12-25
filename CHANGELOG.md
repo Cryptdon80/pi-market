@@ -21,3 +21,6 @@ Floating glass capsule top nav in PiMarket purple and cream fintech style, brand
 
 ## 2026-12-25 left edge and light switch
 Menu and PiMarket brand shifted to the left edge, Browse stays at the right edge, sun and moon light switch added beside Browse with persisted dark mode. Fullscreen editorial overlay themes dark purple and gold. 3D receipt preserved.
+
+## 2026-12-25 dark pill shadows
+- Menu and Browse now sit in dark rounded pills with soft shadow, per the TitanLab reference. PiMarket logo and name stay uncovered. Dark mode pills deepen to purple with a gold edge.
