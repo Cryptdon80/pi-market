@@ -12,3 +12,9 @@
 - Sleek 3D hero with rings, tilt receipt card and floating chips. Hamburger menu morphs to X. Modern SVG icons throughout.
 - 16 core tests, laptop and mobile screenshots, research, writeup and demo script.
 - Pi account and Pi Browser are the next release step.
+
+## 2026-12-25 nav fix
+Floating glass capsule top nav in PiMarket purple and cream fintech style, brand pill left, centred capsule links with live icons, Browse CTA right, mobile short labels all visible, header follows scroll. Hero, colours, 3D receipt and rings preserved. Proof and roadmap wording.
+
+## 2026-12-25 editorial nav
+- Sidebar nav banned by DoN. PiMarket nav redone as fullscreen editorial overlay per his reference: parenthetical corners, centred brand, huge serif links, white heavy active word, you are here markers. Fintech layout and 3D preserved.
