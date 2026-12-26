@@ -1,0 +1,37 @@
+/* Contrast repair 26 Dec: solid readable text both themes */
+html[data-theme="light"]{--muted:#46365e}
+html[data-theme="light"] .kicker,html[data-theme="light"] .lede,html[data-theme="light"] .result-count,html[data-theme="light"] .muted{color:#46365e}
+html[data-theme="light"] .proof-pill{background:#e9f6f0;color:#063f36}
+html[data-theme="light"] a{color:#4c2a7d}
+html[data-theme="light"] .stat strong,html[data-theme="light"] .trust-card strong{color:#a8321c}
+html[data-theme="light"] .stat:nth-child(2) strong,html[data-theme="light"] .trust-card:nth-child(2) strong{color:#7a5800}
+html[data-theme="light"] .relay-steps span,html[data-theme="light"] .relay-steps li{opacity:1;color:#3d2c57}
+input::placeholder,textarea::placeholder{color:#55496e;opacity:1}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#c9bce4;opacity:1}
+html[data-theme="dark"] .s1224-eyebrow{color:#e3c878}
+html[data-theme="dark"] .s1224 label{color:#241536}
+html[data-theme="dark"] .lede{color:#e2d8f5}
+html[data-theme="dark"] .relay-steps span,html[data-theme="dark"] .relay-steps li{opacity:1;color:#d9cdf2}
+html[data-theme="dark"] .btn.primary{background:#6d3fd4;color:#ffffff}
+html[data-theme="dark"] a{color:#f0d48a}
+
+/* Compact transparent toggles, label fully visible beside the track */
+input[type="checkbox"],input[type="radio"]{-webkit-appearance:none;appearance:none;width:44px;height:26px;min-width:44px;flex:0 0 44px;margin:0;padding:0;border-radius:999px;cursor:pointer;background:transparent;border:2px solid #5b6b7d;position:relative;transition:background .18s ease,border-color .18s ease}
+input[type="checkbox"]::after,input[type="radio"]::after{content:"";position:absolute;top:50%;left:3px;width:16px;height:16px;border-radius:50%;background:#5b6b7d;transform:translateY(-50%);transition:left .18s ease,background .18s ease}
+input[type="checkbox"]:checked,input[type="radio"]:checked{background:#7c4dff;border-color:#7c4dff}
+input[type="checkbox"]:checked::after,input[type="radio"]:checked::after{left:21px;background:#ffffff}
+input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible{outline:3px solid #7c4dff;outline-offset:2px}
+html[data-theme="dark"] input[type="checkbox"],html[data-theme="dark"] input[type="radio"]{background:transparent;border-color:#aebfd2}
+html[data-theme="dark"] input[type="checkbox"]::after,html[data-theme="dark"] input[type="radio"]::after{background:#aebfd2}
+html[data-theme="dark"] input[type="checkbox"]:checked,html[data-theme="dark"] input[type="radio"]:checked{background:#7c4dff;border-color:#7c4dff}
+html[data-theme="dark"] input[type="checkbox"]:checked::after,html[data-theme="dark"] input[type="radio"]:checked::after{background:#ffffff}
+input[type="range"]{-webkit-appearance:none;appearance:none;height:44px;margin:0;padding:0;border:0;background:transparent;accent-color:#7c4dff;cursor:pointer}
+input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#7c4dff}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#ffffff;border:3px solid #7c4dff;box-shadow:0 2px 8px rgba(0,0,0,.30)}
+input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:#7c4dff}
+input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#ffffff;border:3px solid #7c4dff}
+@media (prefers-reduced-motion:reduce){input[type="checkbox"],input[type="radio"],input[type="checkbox"]::after,input[type="radio"]::after{transition:none}}
+
+.relay3d-copy{opacity:1}
+html[data-theme="light"] .relay3d-copy a{color:#3d1e6e;opacity:1}
+html[data-theme="dark"] .relay3d-copy a{color:#ffe9a8;opacity:1}
