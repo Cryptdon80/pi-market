@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {
   LISTINGS, advanceBooking, createBooking, filterListings, marketplaceStats,
-  priceBreakdown, reviewAfterReceipt, trustScore, verifyReceipt,
+  priceBreakdown, reviewAfterReceipt, trustScore, verifyReceipt, relayCodes, verifyRelay, piReadiness, reputationReceipt,
 } from "../core.js";
 
 let passed = 0;
@@ -131,11 +131,50 @@ t("marketplace stats summarise the sample", () => {
   assert.ok(s.avgTrust > 50);
 });
 
-t("receipt carries the no Pi payment clarity label", () => {
+t("receipt carries the release scope label", () => {
   const b = confirmedBooking();
-  assert.equal(b.receipt.simulator, true);
-  assert.match(b.receipt.note, /Roadmap: Pi payment/);
-  assert.match(b.receipt.note, /escrow/);
+  assert.equal(b.receipt.releaseScope, "local-receipt");
+  assert.match(b.receipt.note, /Release flow: Pi Browser/);
+});
+
+t("receipt relay codes match both halves and reject strangers", () => {
+  const b = confirmedBooking();
+  const codes = relayCodes(b.receipt);
+  assert.match(codes.customer, /^PM-C-[0-9A-F]{4}-[0-9A-F]{4}$/);
+  assert.match(codes.provider, /^PM-P-[0-9A-F]{4}-[0-9A-F]{4}$/);
+  assert.notEqual(codes.customer, codes.provider);
+  assert.equal(verifyRelay(b.receipt, codes.customer).side, "customer");
+  assert.equal(verifyRelay(b.receipt, codes.provider.toLowerCase()).side, "provider");
+  assert.equal(verifyRelay(b.receipt, "PM-C-0000-0000").ok, false);
+});
+
+t("receipt relay breaks when a receipt field changes", () => {
+  const b = confirmedBooking();
+  const codes = relayCodes(b.receipt);
+  const tampered = { ...b.receipt, pricePi: 1 };
+  assert.equal(verifyRelay(tampered, codes.provider).ok, false);
+});
+
+t("pi readiness names auth payments and ads with backend duties", () => {
+  const lanes = piReadiness();
+  assert.deepEqual(lanes.map(l => l.lane), ["Authentication", "Payments", "Ads"]);
+  assert.match(lanes[0].sdk, /Pi\.authenticate/);
+  assert.match(lanes[1].backend, /Server API Key/);
+  assert.match(lanes[2].backend, /verified on the server/);
+});
+
+
+t("pi-secured reputation receipt moves trust only with a receipt", () => {
+  const b = confirmedBooking();
+  const r = reputationReceipt(bola, b, 5);
+  assert.equal(r.ok, true);
+  assert.equal(r.name, "Pi-Secured Reputation Receipt");
+  assert.equal(r.jobsAfter, r.jobsBefore + 1);
+  assert.ok(r.trustAfter >= r.trustBefore);
+  assert.match(r.relay.provider, /^PM-P-/);
+  assert.match(r.scope, /Pi Browser authentication/);
+  const open = createBooking(bola, { customer: "DoN Demo", slot: bola.slots[0] });
+  assert.equal(reputationReceipt(bola, open, 5).ok, false);
 });
 
 console.log(passed + " tests passed");

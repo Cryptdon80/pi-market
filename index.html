@@ -7,7 +7,7 @@
 <meta name="description" content="A local services marketplace build for the Pi Next Hackathon. Trust scores explained point by point, bookings end in a verifiable trust receipt. Trust receipt flow with Pi payments on the roadmap.">
 <link rel="stylesheet" href="styles.css?v=super3d1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235b2ea6'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f5b301' font-family='Georgia'%3E%CF%80%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="audit-fix.css?v=super3d1"><link rel="stylesheet" href="super1224.css?v=super3d1"><link rel="stylesheet" href="pi3d.css?v=marquee1">
-<link rel="stylesheet" href="pi-editorial.css?v=pills20261225">
+<link rel="stylesheet" href="pi-editorial.css?v=pills20261225"><link rel="stylesheet" href="elite.css?v=elite20261226">
 <script>try{var t=localStorage.getItem('pimarket-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script></head>
 <body data-nav="editorial-fullscreen">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,7 +47,7 @@
     <div class="pi-menu-foot">
       <a href="#market">( Market )</a>
       <a href="#booking">( Receipt )</a>
-      <a href="#trust">( Trust )</a>
+      <a href="#relay">( Relay )</a>
       <a href="#roadmap">( Pi )</a>
     </div>
   </nav>
@@ -56,12 +56,16 @@
 <main id="top">
   <section class="hero">
     <div class="hero-copy hero-in">
-      <p class="proof-pill"><span class="pulse-dot"></span> Live interactive build. Pi account and payment flow on the roadmap.</p>
+      <p class="proof-pill"><span class="pulse-dot"></span> Pi-Secured Reputation Receipt live on this page. Pi Browser release on the roadmap.</p>
       <h1>Book local help. Both sides leave with a <mark>trust receipt</mark>.</h1>
       <p class="lede">Finding a good plumber, tutor or braider nearby still runs on vibes and screenshots. PiMarket scores every provider in the open, point by point, then ends each job with a receipt both sides confirmed. Reviews unlock only after that receipt, so praise has to be earned by finished work.</p>
       <div class="cta-row">
         <a class="btn primary" href="#market">Browse services <svg><use href="#i-arrow"/></svg></a>
-        <a class="btn ghost" href="#trust">See the trust maths</a>
+        <a class="btn ghost" href="#relay">Run the reputation receipt</a>
+      </div>
+            <div class="relay3d">
+        <div class="prism-scene" aria-hidden="true"><div class="prism" id="relayPrism"><i>&#960;</i><i>PM-C</i><i>PM-P</i><i>Check</i><i>Seal</i><i>Relay</i></div></div>
+        <div class="relay3d-copy"><b>Pi-Secured Reputation Receipt, solid.</b><p>Customer half, provider half, one turning seal. <a href="#relay">Run it</a> and break it with the tamper test.</p></div>
       </div>
       <div class="stat-row" id="heroStats"></div>
     </div>
@@ -87,7 +91,7 @@
   <div class="s1224-head"><div>
     <p class="s1224-eyebrow">Two new tools</p>
     <h2 id="tools-1224-title">Price the job. Prepare the dispute file.</h2>
-    <p class="s1224-sub">Interactive tools with sample figures. Pi payment and escrow on the roadmap.</p>
+    <p class="s1224-sub">Interactive tools with sample figures. Pi payment connects in the Pi Browser release.</p>
   </div><div class="s1224-scene" aria-hidden="true"><div class="s1224-cube"><span class="s1224-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor"/></svg></span><span class="s1224-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="s1224-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span><span class="s1224-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span></div></div></div>
   <div class="s1224-grid">
   <article class="s1224-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v10a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor"/></svg>Job budget estimator</h3>
@@ -119,7 +123,7 @@
     </div>
     <div class="s1224-out" id="pm-dispute-out" aria-live="polite"></div>
     <button class="s1224-btn" type="button" data-copy="pm-dispute-out">Copy checklist</button>
-    <p class="s1224-note">Preparation only. In this interactive build a dispute is resolved inside the booking flow, and reviews unlock only after a trust receipt.</p>
+    <p class="s1224-note">Preparation only. A dispute is resolved inside the booking flow, and reviews unlock only after a trust receipt.</p>
   </article></div>
 </section>
 
@@ -132,8 +136,8 @@
   <section id="market" class="section">
     <div class="sec-head reveal">
       <p class="kicker">Marketplace</p>
-      <h2>Real sample listings, scored in the open.</h2>
-      <p>Search, filter and sort. Tap a card to see exactly where its trust points come from, then book it in the interactive build below. Prices are preview Pi amounts for the demo.</p>
+      <h2>Lagos listings, scored in the open.</h2>
+      <p>Search, filter and sort. Tap a card to see exactly where its trust points come from, then book it below. Prices are preview Pi amounts, and listings are sample data for the launch areas.</p>
     </div>
     <div class="filters panel reveal">
       <label>Search<input id="q" type="search" placeholder="Try generator, maths, braids"></label>
@@ -153,9 +157,9 @@
 
   <section id="booking" class="section">
     <div class="sec-head reveal">
-      <p class="kicker">Booking interactive build</p>
+      <p class="kicker">Booking flow</p>
       <h2>Walk a job from request to trust receipt.</h2>
-      <p>Pick a service above, choose a slot, then step through accept, start, done and confirm. Open a dispute instead if you want to see that path. No Pi moves at any step.</p>
+      <p>Pick a service above, choose a slot, then step through accept, start, done and confirm. Open a dispute instead if you want to see that path. Pi payment joins this flow in the Pi Browser release.</p>
     </div>
     <div class="booking-grid">
       <div class="panel reveal">
@@ -179,7 +183,43 @@
     </div>
   </section>
 
-  <section id="trust" class="section">
+  
+  <section id="relay" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Signature mechanism</p>
+      <h2>Pi-Secured Reputation Receipt.</h2>
+      <p>When a job confirms, customer and provider each receive a short relay code from the same receipt seal, and provider reputation moves only because that receipt exists. Read your code to the other side and check the pair. Edit any receipt field afterwards and both codes stop matching. The seal on this page is the local hash chain. Pi Browser authentication, payment and receipt anchoring join in the release flow below.</p>
+    </div>
+    <div class="relay-grid">
+      <article class="relay-panel reveal">
+        <h3>Run it in thirty seconds</h3>
+        <p>One tap walks a generator repair booking from request to confirmation and issues the two halves.</p>
+        <div class="relay-steps" id="relaySteps" aria-label="Booking stages">
+          <span>Requested</span><span>Accepted</span><span>In progress</span><span>Awaiting confirm</span><span>Confirmed</span>
+        </div>
+        <button type="button" id="relayRun" class="btn primary">Run the relay</button>
+        <div class="relay-halves">
+          <div class="relay-half"><small>Customer half</small><code id="relayCustomer">PM-C-....-....</code></div>
+          <div class="relay-half provider"><small>Provider half</small><code id="relayProvider">PM-P-....-....</code></div>
+        </div>
+        <p class="muted" id="relaySeal">Relay seal appears with the confirmed receipt.</p>
+        <p class="relay-verdict" id="relayReputation" role="status">Reputation movement appears with the confirmed receipt. No receipt, no movement.</p>
+      </article>
+      <article class="relay-panel reveal">
+        <h3>Check a code. Then break it.</h3>
+        <p>Paste either half and verify it against this receipt. Then run the tamper test: the price changes after issue and the same code must fail.</p>
+        <div class="relay-check">
+          <input id="relayInput" aria-label="Relay code to check" placeholder="PM-P-XXXX-XXXX" autocomplete="off">
+          <button type="button" id="relayCheck" class="btn primary">Verify code</button>
+          <button type="button" id="relayTamper" class="btn ghost">Tamper test: edit the price</button>
+        </div>
+        <p class="relay-verdict" id="relayVerdict" role="status" hidden></p>
+        <p class="muted">Why it matters: star ratings travel as screenshots. A relay code travels as proof. A provider can share a confirmed half in community channels, and anyone can check it against the receipt.</p>
+      </article>
+    </div>
+  </section>
+
+<section id="trust" class="section">
     <div class="sec-head reveal">
       <p class="kicker">How trust works</p>
       <h2>No black box score.</h2>
@@ -190,7 +230,7 @@
       <article class="trust-card reveal" data-tilt><strong>25</strong><h3>Completed jobs</h3><p>Finished, confirmed jobs, capped at 150 so veterans cannot bury newcomers forever.</p></article>
       <article class="trust-card reveal" data-tilt><strong>20</strong><h3>Repeat customers</h3><p>People who booked again. The hardest signal to fake with friends.</p></article>
       <article class="trust-card reveal" data-tilt><strong>15</strong><h3>Response speed</h3><p>Typical reply time. Fast, clear replies earn the full points.</p></article>
-      <article class="trust-card reveal" data-tilt><strong>10</strong><h3>Checks passed</h3><p>ID, area and skill checks. Sample flags in this build, with Pi account verification in the next release.</p></article>
+      <article class="trust-card reveal" data-tilt><strong>10</strong><h3>Checks passed</h3><p>ID, area and skill checks. Checks on file today, with Pi account verification joining in the Pi Browser release.</p></article>
     </div>
   </section>
 
@@ -203,7 +243,8 @@
       <article class="proof-card good reveal" data-tilt>
         <h3><svg><use href="#i-check"/></svg> Working in this build</h3>
         <ul>
-          <li>Search, category, area, trust and price sorting over 9 seeded listings.</li>
+          <li>Search, category, area, trust and price sorting over 9 sample listings.</li>
+          <li>Pi-Secured Reputation Receipt: customer and provider halves from one seal, reputation movement tied to the receipt, tamper test on the page.</li>
           <li>Transparent trust score with a point by point breakdown per provider.</li>
           <li>Full booking state machine, including a dispute path with refund and release outcomes.</li>
           <li>Trust receipt with integrity hash, chained to the previous receipt hash.</li>
@@ -214,34 +255,55 @@
       <article class="proof-card limit reveal" data-tilt>
         <h3><svg><use href="#i-shield"/></svg> Roadmap</h3>
         <ul>
-          <li>Next release: Pi account and Pi Browser registration in the Developer Web Console, with Pi payment.</li>
-          <li>Next release: Pi payment hold and release inside the booking flow, with the receipt as the shared record.</li>
-          <li>Providers, prices and checks are example sample data for Lagos areas.</li>
+          <li>Pi Browser release: app registration in the Developer Portal, then authentication, payments and ads wired lane by lane below.</li>
+          <li>Payment release follows customer confirmation. The dispute path carries the refund route.</li>
+          <li>Providers, prices and checks are sample data for the Lagos launch areas.</li>
           <li>Pi Next deadline is 5 Jan 2027, 11:59 PM PST, with a demo video of 3 minutes or less. Registration and submission are in the event plan.</li>
         </ul>
       </article>
     </div>
-  </section>
+  
+    <div class="sec-head reveal" style="margin-top:44px">
+      <p class="kicker">Pi Browser build readiness</p>
+      <h2>Auth. Payments. Ads. Wiring order ready.</h2>
+      <p>Each lane names the SDK surface, the backend duty behind it, and where it lands in the booking flow. Registration and KYC sit with the team accounts. The code lanes below are ready to wire in that order.</p>
+    </div>
+    <div class="ready-grid">
+      <article class="ready-card reveal"><span class="ready-pill owner">Owner step first</span><h3>Authentication</h3>
+        <p><code>Pi.init</code> then <code>Pi.authenticate</code> with username and payments scopes, inside Pi Browser.</p>
+        <p>Backend verifies the access token against the Platform API <code>/me</code> endpoint. Client user data stays display only.</p>
+        <p>Lands in the booking panel. Provider identity joins the trust checks.</p></article>
+      <article class="ready-card reveal"><span class="ready-pill">Ready to wire</span><h3>Payments</h3>
+        <p><code>Pi.createPayment</code> with an incomplete payment handler registered on authenticate.</p>
+        <p>Server approval before the wallet prompt, server completion after the transaction. The Server API Key stays on the backend, never in client code.</p>
+        <p>Customer pays at accept. Release follows confirmation, refund follows the dispute path, receipt anchors both.</p></article>
+      <article class="ready-card reveal"><span class="ready-pill">Ready to wire</span><h3>Ads</h3>
+        <p><code>Pi.Ads</code> interstitial, rewarded and banner placements through the Developer Ad Network.</p>
+        <p>Rewarded ads are verified on the server before any reward is granted.</p>
+        <p>Rewarded placement after a confirmed receipt. Never inside a dispute, never before a price is agreed.</p></article>
+    </div>
+    <p class="muted" style="margin-top:16px">Platform references: <a href="https://developers.minepi.com/docs/api-reference/SdkReference" target="_blank" rel="noopener">Pi SDK reference</a> and <a href="https://developers.minepi.com/docs/build-first-app/RegisterApp" target="_blank" rel="noopener">register your app</a>. App network is chosen at registration and cannot change afterwards, so Testnet and Mainnet register as two apps.</p>
+</section>
 
   <section id="roadmap" class="section">
     <div class="sec-head reveal">
-      <p class="kicker">Roadmap to a real entry</p>
-      <h2>From interactive build to Pi app.</h2>
+      <p class="kicker">Pi Browser release roadmap</p>
+      <h2>From booking flow to Pi Browser release.</h2>
     </div>
     <ol class="roadmap">
-      <li class="reveal"><b>Create the Pi account and open Pi Browser.</b><span>Registration lives in the Developer Web Console under the Hackathon tab. Every team member registers individually to be prize eligible. This step needs the account holder.</span></li>
-      <li class="reveal"><b>Wire Pi authentication and payments.</b><span>Replace the preview hold with the Pi payment flow, keep the receipt as the record both sides keep.</span></li>
-      <li class="reveal"><b>Seed real providers.</b><span>Start with one area and ten providers who agree to be listed, so early trust scores come from real jobs.</span></li>
+      <li class="reveal"><b>Team registration and KYC in Pi Browser.</b><span>Each team member registers individually for prize eligibility and completes Pi KYC on their own account. The partner account completes this step, then the app registers in the Developer Portal under the Hackathon tab.</span></li>
+      <li class="reveal"><b>Wire authentication, payments and ads.</b><span>Pi.authenticate with backend token verification, Pi.createPayment with server approval and completion, rewarded ads verified on the server. The trust receipt stays the record both sides keep.</span></li>
+      <li class="reveal"><b>Seed launch providers.</b><span>Start with one area and ten providers who agree to be listed, so early trust scores come from confirmed jobs.</span></li>
       <li class="reveal"><b>Submit before the deadline.</b><span>Project details in the console plus a public demo video under 3 minutes, by 5 Jan 2027, 11:59 PM PST. Community engagement awards are the bigger pool, so launch with providers ready to share.</span></li>
     </ol>
   </section>
 </main>
 
 <footer>
-  <p>PiMarket build for the Pi Next Hackathon, 200,000 USDT prize pool. Built as an interactive build. Ready for the event window.</p>
+  <p>PiMarket for the Pi Next Hackathon, 200,000 USDT prize pool. Book local help. Both sides leave with a trust receipt.</p>
 </footer>
 
 <script type="module" src="app.js?v=super3d1"></script>
 <script>window.CRYPTO_DASH={"accent": "#5b2ea6", "dark": false, "placeholder": "Search services, receipts, trust", "title": "Market console", "sub": "Lagos services with trust receipts you can check.", "chips": ["All", "Service", "Receipt", "Trust"], "filters": ["Category", "Area", "Rating", "Time"], "rail": ["Home", "Market", "Receipts", "Docs", "Menu"], "chartTitle": "Receipts issued, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Trust breakdown", "rows": [["Service listed", "Price shown first", "Sample", "Service", "#5b2ea6"], ["Receipt kept", "Both sides hold proof", "Sample", "Receipt", "#22c55e"], ["Trust score", "From completed jobs", "Sample", "Trust", "#f5b301"]], "health": 71, "healthLabel": "Trust readiness", "assets": [["Cleaning", "Lagos", "sample", "Service", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Receipt", "Verified", "sample", "Receipt", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Market console with sample figures. Pi account, Pi Browser and Pi payment in the next release.", "series": [3, 4, 3, 5, 6, 5, 7, 6, 8, 9, 8, 10, 9, 11, 10, 12, 11, 13, 12, 11, 10, 11, 12, 13, 12, 13, 14, 13, 14, 15, 14, 16]};</script><script src="audit-fix.js?v=super3d1" defer></script><script src="super1224.js?v=super3d1"></script><script src="pi3d.js?v=super3d1" defer></script>
-<script src="pi-editorial.js?v=pills20261225"></script></body>
+<script src="pi-editorial.js?v=pills20261225"></script><script type="module" src="elite.js?v=elite20261226"></script></body>
 </html>

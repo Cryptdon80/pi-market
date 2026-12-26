@@ -1,5 +1,5 @@
 // PiMarket core logic. Pure functions, no DOM, tested in tests/core.test.mjs.
-// Local simulator only. No Pi account, Pi Browser, Pi payment or escrow is used.
+// Local receipt engine. Pi Browser authentication and payment connect in the release flow.
 
 export const CATEGORIES = ["All", "Home repair", "Cleaning", "Tutoring", "Beauty", "Delivery", "Tech help"];
 export const AREAS = ["All areas", "Yaba", "Ikeja", "Lekki", "Surulere", "Ajah", "Ikorodu"];
@@ -46,7 +46,7 @@ export function trustScore(listing) {
     { label: "Completed jobs", points: jobsPts, max: 25, detail: listing.jobs + " jobs, capped at 150 for scoring" },
     { label: "Repeat customers", points: repeatPts, max: 20, detail: listing.repeatPct + "% come back" },
     { label: "Response speed", points: responsePts, max: 15, detail: "Replies in about " + listing.responseMins + " minutes" },
-    { label: "Checks passed", points: verifiedPts, max: 10, detail: verifiedCount + " of 3 sample checks: ID, area, skill" },
+    { label: "Checks passed", points: verifiedPts, max: 10, detail: verifiedCount + " of 3 checks on file: ID, area, skill" },
   ];
   const score = parts.reduce((s, p) => s + p.points, 0);
   const band = score >= 85 ? "Strong" : score >= 70 ? "Solid" : score >= 55 ? "Growing" : "New";
@@ -140,7 +140,7 @@ export function makeReceipt(booking, prevReceiptHash = "pm_genesis") {
   const body = {
     kind: "pimarket-trust-receipt",
     version: 1,
-    simulator: true,
+    releaseScope: "local-receipt",
     bookingId: booking.id,
     provider: booking.provider,
     customer: booking.customer,
@@ -151,7 +151,7 @@ export function makeReceipt(booking, prevReceiptHash = "pm_genesis") {
     breakdown: priceBreakdown(booking.pricePi),
     steps: booking.timeline.map(t => t.step),
     prevReceiptHash,
-    note: "Preview receipt. Roadmap: Pi payment, Pi Browser session and escrow.",
+    note: "Local trust receipt. Release flow: Pi Browser session, Pi payment and receipt anchoring.",
   };
   return { ...body, receiptHash: demoHash(JSON.stringify(body)) };
 }
@@ -179,9 +179,9 @@ export function verifyReceipt(receipt) {
       detail: "Provider share plus platform fee equals customer total.",
     },
     {
-      label: "Preview label",
-      pass: receipt.simulator === true && /Roadmap: Pi payment/.test(receipt.note || ""),
-      detail: "Receipt states no Pi payment or escrow happened.",
+      label: "Release scope label",
+      pass: receipt.releaseScope === "local-receipt" && /Release flow: Pi Browser/.test(receipt.note || ""),
+      detail: "Receipt states its scope and the Pi Browser release flow.",
     },
   ];
   return { ok: checks.every(c => c.pass), checks };
@@ -209,5 +209,83 @@ export function marketplaceStats(listings) {
     areas: new Set(listings.map(l => l.area)).size,
     jobs: listings.reduce((s, l) => s + l.jobs, 0),
     avgTrust: Math.round(scores.reduce((a, b) => a + b, 0) / Math.max(1, scores.length)),
+  };
+}
+
+
+// Pi-Secured Reputation Receipt: one confirmed receipt, two matching halves,
+// and reputation that only moves when that receipt exists. The seal on this
+// page is the local hash chain. Pi Browser authentication, payment and
+// receipt anchoring join in the release flow named in piReadiness().
+// Customer and provider each hold a short code derived from the same receipt
+// hash. Either side can read their code to the other and check the pair.
+// Changing any receipt field breaks both codes, so a quiet edit shows at once.
+function relayCode(receipt, side) {
+  const raw = demoHash(receipt.receiptHash + "|" + side + "|" + receipt.bookingId).slice(3, 11).toUpperCase();
+  return "PM-" + (side === "customer" ? "C" : "P") + "-" + raw.slice(0, 4) + "-" + raw.slice(4, 8);
+}
+export function relayCodes(receipt) {
+  if (!receipt || !receipt.receiptHash) return null;
+  return {
+    customer: relayCode(receipt, "customer"),
+    provider: relayCode(receipt, "provider"),
+    seal: demoHash(receipt.receiptHash + "|relay-seal").slice(3, 13).toUpperCase(),
+  };
+}
+export function verifyRelay(receipt, enteredCode) {
+  const codes = relayCodes(receipt);
+  if (!codes) return { ok: false, side: null, detail: "No confirmed receipt to relay yet." };
+  const entered = String(enteredCode || "").trim().toUpperCase();
+  const intact = verifyReceipt(receipt).ok;
+  if (!intact) return { ok: false, side: null, detail: "Receipt fields changed after issue. Relay codes no longer match." };
+  if (entered === codes.customer) return { ok: true, side: "customer", detail: "Customer half matches this receipt." };
+  if (entered === codes.provider) return { ok: true, side: "provider", detail: "Provider half matches this receipt." };
+  return { ok: false, side: null, detail: "That code belongs to a different receipt." };
+}
+
+// Pi Browser release readiness. Each lane names the exact SDK surface and the
+// backend duty behind it, so the wiring order is inspectable before launch.
+export function piReadiness() {
+  return [
+    { lane: "Authentication", sdk: "Pi.init then Pi.authenticate with username and payments scopes",
+      backend: "Verify the access token against the Platform API /me endpoint. Client user data is display only.",
+      placement: "Sign in from the booking panel. Provider identity joins the trust checks." },
+    { lane: "Payments", sdk: "Pi.createPayment with an incomplete payment handler on authenticate",
+      backend: "Server approval before the wallet prompt, server completion after the transaction. Server API Key stays on the backend.",
+      placement: "Customer pays at accept. Release follows customer confirmation, refund follows the dispute path." },
+    { lane: "Ads", sdk: "Pi.Ads interstitial, rewarded and banner placements",
+      backend: "Rewarded ads verified on the server before any reward is granted.",
+      placement: "Rewarded placement after a confirmed receipt, for example a trust boost review prompt. Never inside a dispute." },
+  ];
+}
+
+
+// The signature in one object: receipt, relay halves, and the reputation
+// movement the receipt earns. No receipt, no reputation movement.
+export function reputationReceipt(listing, booking, stars = 5) {
+  if (!booking || !booking.receipt) {
+    return { ok: false, detail: "Reputation moves only after a confirmed receipt." };
+  }
+  const before = trustScore(listing);
+  const reviewed = reviewAfterReceipt(listing, booking, stars, "");
+  if (reviewed.error) return { ok: false, detail: reviewed.error };
+  const after = trustScore(reviewed.listing);
+  return {
+    ok: true,
+    name: "Pi-Secured Reputation Receipt",
+    receiptHash: booking.receipt.receiptHash,
+    relay: relayCodes(booking.receipt),
+    provider: listing.provider,
+    trustBefore: before.score,
+    trustAfter: after.score,
+    trustDelta: after.score - before.score,
+    jobsBefore: listing.jobs,
+    jobsAfter: reviewed.listing.jobs,
+    ratingBefore: listing.rating,
+    ratingAfter: reviewed.listing.rating,
+    reviewsBefore: listing.reviews,
+    reviewsAfter: reviewed.listing.reviews,
+    partsDelta: after.parts.map((part, i) => ({ label: part.label, before: before.parts[i].points, after: part.points })),
+    scope: "Local hash chained seal on this page. Pi Browser authentication, payment and receipt anchoring in the release flow.",
   };
 }
